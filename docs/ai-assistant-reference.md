@@ -1,57 +1,66 @@
 # AI Assistant Reference
 
-## Muc tieu
+## Mục đích
 
-Tai lieu nay dong vai tro la "ban do he thong" cho bo tro ly coding dang duoc dung voi repo nay. Muc tieu la de khi sang may khac, chi can doc repo la hieu:
+Tài liệu này là bản mô tả đầy đủ về hệ sinh thái assistant đang được dùng cùng repo hiện tại. Mục tiêu là giúp bạn hoặc thành viên khác:
 
-- tro ly co the lam gi
-- dang co nhung `agent` nao
-- dang co nhung `skill` nao
-- workflow/command nao thuong dung
-- can dat file tuy bien vao dau neu muon dong bo theo du an
+- đọc repo là hiểu assistant có thể làm gì
+- phân biệt rõ `agent`, `skill`, `command`, `workflow`
+- biết khi nào nên gọi loại năng lực nào
+- biết cần lưu gì trong repo để mang sang máy khác vẫn tái sử dụng được
 
-## 1. Tong quan
+## 1. Khái niệm cốt lõi
 
-Bo tro ly hien tai van hanh theo mo hinh:
+### Assistant chính
 
-- `Base assistant`: xu ly yeu cau chinh, doc/sua code, chay lenh, tom tat ket qua
-- `Agents`: tac vu chuyen sau cho tung loai cong viec nhu research, test, review, design, git
-- `Skills`: bo huong dan dong goi theo chu de, duoc nap khi phu hop
-- `Commands/Workflows`: cach goi nhanh cac loai cong viec pho bien
+Đây là lớp điều phối trung tâm: đọc yêu cầu, khám phá codebase, chỉnh sửa file, chạy lệnh, tổng hợp kết quả và quyết định khi nào cần gọi agent hoặc skill chuyên biệt.
 
-## 2. Agents hien co
+### Agent
 
-Danh sach subagent co san trong moi truong hien tai:
+`Agent` là các chuyên gia con được gọi ra để xử lý từng kiểu công việc chuyên sâu. Ví dụ: research, test, review, debug, design, planning.
 
-| Agent | Muc dich |
-|---|---|
-| `general` | Agent tong quat cho tac vu nhieu buoc |
-| `explore` | Kham pha codebase nhanh, tim file, tim keyword |
-| `ui-ux-developer` | Chuyen mockup/wireframe thanh UI code |
-| `ui-ux-designer` | Phan tich va thiet ke UI/UX, design system |
-| `tester` | Chay test, validate build, kiem tra chat luong |
-| `system-architecture` | Phan tich kien truc he thong |
-| `researcher` | Research cong nghe, best practices, tai lieu |
-| `project-manager` | Dieu phoi cong viec tong quan |
-| `planner` | Lap ke hoach implement feature/refactor |
-| `planner-researcher` | Vua research vua lap ke hoach ky thuat |
-| `git-manager` | Ho tro stage/commit/push theo quy trinh an toan |
-| `docs-manager` | Cap nhat, doi chieu, bao tri tai lieu |
-| `debugger` | Dieu tra loi phuc tap, pipeline, performance |
-| `code-reviewer` | Review code, danh gia quality, security |
+### Skill
 
-### Khi nao dung agent nao
+`Skill` là bộ hướng dẫn đóng gói theo chủ đề. Có thể hiểu skill như “ngữ cảnh chuyên môn” được nạp động khi phù hợp với bài toán.
 
-- Neu can tim hieu codebase nhanh: dung `explore`
-- Neu can lap ke hoach truoc khi code: dung `planner`
-- Neu can research tai lieu/cong nghe: dung `researcher`
-- Neu vua code xong mot khoi lon: dung `code-reviewer`
-- Neu can debug he thong/test/build: dung `debugger` hoac `tester`
-- Neu lien quan UI dep, screenshot, wireframe: dung `ui-ux-designer` hoac `ui-ux-developer`
+### Command / Workflow
 
-## 3. Skills dang co trong moi truong
+`Command` là cách gọi nhanh một kiểu công việc thường dùng. `Workflow` là chuỗi command hoặc thao tác được lặp lại nhiều lần cho một mục tiêu cụ thể như làm feature, sửa bug, cập nhật docs hoặc tạo PR.
 
-Day la danh sach skills ma moi truong hien tai dang ho tro. Co the xem chung nhu "thu vien ky nang" de tro ly kich hoat dung ngu canh.
+## 2. Danh sách agent hiện có
+
+Các subagent hiện có trong môi trường này:
+
+| Agent | Vai trò chính | Khi nên dùng |
+|---|---|---|
+| `general` | Xử lý tác vụ tổng quát nhiều bước | Khi cần một agent làm việc độc lập nhưng không quá chuyên biệt |
+| `explore` | Khám phá codebase nhanh | Khi cần tìm file, class, keyword, luồng xử lý |
+| `ui-ux-developer` | Chuyển thiết kế thành mã UI | Khi đã có wireframe, mockup, screenshot |
+| `ui-ux-designer` | Đánh giá và đề xuất UI/UX | Khi muốn audit giao diện hoặc lên hướng thiết kế |
+| `tester` | Chạy test và xác minh chất lượng | Khi cần kiểm thử sau thay đổi |
+| `system-architecture` | Phân tích kiến trúc | Khi cần thiết kế hoặc đánh giá kiến trúc kỹ thuật |
+| `researcher` | Nghiên cứu công nghệ và tài liệu | Khi cần tổng hợp best practices hoặc lựa chọn giải pháp |
+| `project-manager` | Điều phối ở mức cao | Khi cần chia việc hoặc theo dõi đầu việc phức tạp |
+| `planner` | Lập kế hoạch triển khai | Khi chưa muốn code ngay mà cần phương án rõ ràng |
+| `planner-researcher` | Vừa nghiên cứu vừa lập kế hoạch | Khi bài toán cần cả khảo sát lẫn thiết kế giải pháp |
+| `git-manager` | Hỗ trợ workflow git | Khi cần stage, commit, push theo quy trình an toàn |
+| `docs-manager` | Quản lý và cập nhật tài liệu | Khi code thay đổi kéo theo docs cần đồng bộ |
+| `debugger` | Điều tra lỗi phức tạp | Khi lỗi khó tái hiện, liên quan CI/CD hoặc performance |
+| `code-reviewer` | Review code | Khi cần một vòng phản biện kỹ thuật trước khi chốt |
+
+### Cách chọn agent nhanh
+
+- Muốn hiểu repo nhanh: dùng `explore`
+- Muốn lên kế hoạch trước: dùng `planner`
+- Muốn research công nghệ: dùng `researcher`
+- Muốn review thay đổi: dùng `code-reviewer`
+- Muốn kiểm thử: dùng `tester`
+- Muốn điều tra lỗi khó: dùng `debugger`
+- Muốn làm giao diện: dùng `ui-ux-designer` hoặc `ui-ux-developer`
+
+## 3. Danh sách skill đang được hỗ trợ
+
+Đây là các skill đang có trong môi trường hiện tại. Chúng không nhất thiết đều nằm trong repo này, nhưng là inventory quan trọng để hiểu assistant đang có “vốn nghề” gì.
 
 ### Core workflow
 
@@ -83,16 +92,15 @@ Day la danh sach skills ma moi truong hien tai dang ho tro. Co the xem chung nhu
 - `theone-cocos-standards`
 - `mobile-development`
 
-### Backend / auth / data / infra
+### Backend / auth / database / infra
 
 - `backend-development`
 - `better-auth`
 - `payment-integration`
 - `databases`
 - `devops`
-- `security-check`
 
-### Docs / repo / packaging / platform
+### Documentation / platform / repo tooling
 
 - `claude-code`
 - `docs-seeker`
@@ -101,7 +109,7 @@ Day la danh sach skills ma moi truong hien tai dang ho tro. Co the xem chung nhu
 - `template-skill`
 - `skill-creator`
 
-### MCP / multimodal / media / documents
+### MCP / multimodal / media / office documents
 
 - `mcp-management`
 - `mcp-builder`
@@ -117,28 +125,28 @@ Day la danh sach skills ma moi truong hien tai dang ho tro. Co the xem chung nhu
 
 - `shopify`
 
-## 4. Command va workflow thuong dung
+## 4. Các nhóm command và workflow thường dùng
 
-Trong he sinh thai Claude/OpenCode, co 2 cach lam viec pho bien:
+Trong quá trình làm việc, assistant thường được gọi theo hai kiểu:
 
-- go prompt truc tiep, vi du: `claude "fix all TypeScript errors"`
-- go qua slash command/workflow, vi du: `/plan`, `/fix`, `/test`, `/docs`, `/git`, `/design`
+- gọi trực tiếp bằng prompt, ví dụ: `claude "giải thích cấu trúc project này"`
+- gọi qua slash command/workflow, ví dụ: `/plan`, `/fix`, `/test`, `/docs`, `/git`, `/design`
 
-### Cac nhom command thuong gap
+### Nhóm command phổ biến
 
-| Nhom | Vi du | Muc dich |
+| Nhóm | Ví dụ | Mục tiêu |
 |---|---|---|
-| Planning | `/plan implement feature X` | Lap ke hoach truoc khi code |
-| Build feature | `/cook implement feature X` | Thuc thi feature end-to-end |
-| Bug fixing | `/fix:fast`, `/fix:hard`, `/debug` | Sua loi nhanh hoac debug sau |
-| Testing | `/test`, `/fix:test` | Chay test, sua test fail |
-| Docs | `/docs:init`, `/docs:update` | Tao/cap nhat tai lieu |
-| Git | `/git:cm`, `/git:cp`, `/git:pr` | Commit, push, tao PR |
-| Design | `/design:fast`, `/design:good` | Thiet ke UI/UX |
-| Bootstrap | `/bootstrap:auto` | Khoi tao project/co cau truc |
-| Skills | `/skill:create`, `/skill:optimize` | Tao/cai tien skill |
+| Planning | `/plan implement feature X` | Lập kế hoạch trước khi code |
+| Build feature | `/cook implement feature X` | Triển khai feature end-to-end |
+| Bug fixing | `/fix:fast`, `/fix:hard`, `/debug` | Sửa lỗi nhanh hoặc debug sâu |
+| Testing | `/test`, `/fix:test` | Chạy test và sửa test fail |
+| Docs | `/docs:init`, `/docs:update` | Khởi tạo hoặc cập nhật tài liệu |
+| Git | `/git:cm`, `/git:cp`, `/git:pr` | Commit, push, tạo pull request |
+| Design | `/design:fast`, `/design:good` | Thiết kế hoặc cải thiện UI/UX |
+| Bootstrap | `/bootstrap:auto` | Khởi tạo dự án hoặc scaffold |
+| Skill management | `/skill:create`, `/skill:optimize` | Tạo hoặc tối ưu skill |
 
-### Vi du workflow de lam viec trong repo moi
+### Workflow mẫu cho một feature
 
 ```bash
 /plan implement feature A
@@ -148,7 +156,7 @@ Trong he sinh thai Claude/OpenCode, co 2 cach lam viec pho bien:
 /git:cm
 ```
 
-### Vi du workflow sua loi
+### Workflow mẫu cho sửa lỗi
 
 ```bash
 /fix:fast login button not working
@@ -156,7 +164,7 @@ Trong he sinh thai Claude/OpenCode, co 2 cach lam viec pho bien:
 /git:cm
 ```
 
-### Vi du workflow research truoc khi code
+### Workflow mẫu cho nghiên cứu trước khi làm
 
 ```bash
 /plan compare approach A vs B
@@ -164,9 +172,9 @@ claude "research best practice for feature X"
 /cook implement selected approach
 ```
 
-## 5. Cau truc portable nen luu trong repo
+## 5. Cấu trúc portable nên có trong repo
 
-De sang may khac ma van de doc va tai su dung, nen luu cac file tuy bien theo cau truc sau:
+Nếu muốn khi sang máy khác vẫn giữ được cách làm việc cũ, nên đưa các tùy biến theo dự án vào repo theo cấu trúc sau:
 
 ```text
 .claude/
@@ -178,34 +186,45 @@ De sang may khac ma van de doc va tai su dung, nen luu cac file tuy bien theo ca
   mcp.json
 ```
 
-Y nghia:
+### Ý nghĩa từng phần
 
-- `settings.json`: setting theo project
-- `commands/`: slash command tu dinh nghia cho team
-- `skills/`: skill rieng cua du an/team
-- `hooks.json`: tu dong hoa theo su kien
-- `mcp.json`: ket noi cong cu ngoai (GitHub, Jira, DB, v.v.)
+- `settings.json`: cấu hình theo project
+- `commands/`: nơi đặt custom slash command của team
+- `skills/`: nơi đặt custom skill của team
+- `hooks.json`: nơi tự động hóa theo sự kiện
+- `mcp.json`: nơi định nghĩa kết nối tới công cụ bên ngoài như GitHub, Jira, database
 
-## 6. Gioi han cua tai lieu nay
+## 6. Những gì repo này giúp được khi đổi máy
 
-Tai lieu nay giup "hieu he thong" va "tai tao cau truc lam viec", nhung khong thay the hoan toan moi truong runtime:
+### Giúp được
 
-- khong chua model/binary noi bo
-- khong chua API key hay credential
-- mot so skill/agent la capability cua moi truong host, khong phai file local trong repo
+- hiểu nhanh cách assistant đang được dùng
+- hiểu inventory agent và skill hiện có
+- hiểu command nào thường dùng cho từng nhóm việc
+- có sẵn khung `.claude/` để team mở rộng tiếp
 
-Vi vay, tren may khac ban thuong can them:
+### Không thể thay thế hoàn toàn
 
-1. cai dat cong cu tuong ung
-2. dang nhap/cau hinh API key
-3. copy `.claude/` tuy bien cua du an neu co
-4. mo repo va doc tai lieu nay de hieu workflow
+- cài đặt công cụ runtime thực tế
+- đăng nhập tài khoản, API key, token và credential
+- các capability chỉ tồn tại trong host environment mà không được commit vào repo
 
-## 7. Goi y buoc tiep theo
+## 7. Checklist khi chuyển sang máy mới
 
-Neu muon repo nay thuc su "xach sang may khac la dung duoc", nen bo sung them:
+1. Clone repo này.
+2. Đọc `README.md`.
+3. Đọc `docs/ai-assistant-reference.md`.
+4. Cài công cụ AI coding mà team đang dùng.
+5. Thiết lập API key hoặc đăng nhập.
+6. Kiểm tra thư mục `.claude/` và bổ sung file thật nếu team đã chuẩn hóa.
+7. Test lại một workflow đơn giản như đọc repo, chạy lệnh khám phá hoặc cập nhật docs.
 
-1. `.claude/settings.json` cua project
-2. `.claude/commands/` chua command rieng cua team
-3. `.claude/skills/` chua cac skill team tu viet
-4. `mcp.json` mau neu team co dung GitHub/Jira/Database MCP
+## 8. Hướng mở rộng đề xuất
+
+Để repo này không chỉ “để đọc” mà còn “dùng được ngay”, nên bổ sung tiếp:
+
+1. `settings.json` thật cho project
+2. ít nhất một custom command thật trong `.claude/commands/`
+3. ít nhất một custom skill thật trong `.claude/skills/`
+4. file `hooks.json` nếu team có automation cố định
+5. file `mcp.json` hoặc `mcp.example.json` sát với hạ tầng đang dùng

@@ -1,0 +1,10 @@
+{
+  "servers": {
+    "github": {
+      "description": "Example MCP server declaration for GitHub",
+      "command": "github-mcp-server",
+      "args": []
+    }
+  },
+  "notes": "Example file only. Replace with the real MCP configuration used by your team."
+}

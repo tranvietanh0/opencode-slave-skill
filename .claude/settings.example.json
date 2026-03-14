@@ -1,0 +1,13 @@
+{
+  "projectName": "opencode-slave-skill",
+  "language": "vi",
+  "documentationFirst": true,
+  "preferredWorkflows": [
+    "plan",
+    "implement",
+    "test",
+    "docs",
+    "git"
+  ],
+  "notes": "Example file only. Do not store secrets here."
+}

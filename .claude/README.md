@@ -1,22 +1,30 @@
-# Project Claude/OpenCode Notes
+# Thư mục `.claude/`
 
-Thu muc `.claude/` duoc dung de luu cac tuy chinh theo repo, de khi clone sang may khac co the tai hien lai workflow lam viec nhanh hon.
+Thư mục này dùng để lưu toàn bộ tùy biến theo repo cho Claude/OpenCode hoặc các assistant tương tự.
 
-## Nen dat gi trong day
+Mục tiêu là để khi clone dự án sang máy khác, team vẫn có thể:
 
-- `settings.json`: project-level settings
-- `commands/`: custom slash commands cua team
-- `skills/`: custom skills cua du an
-- `hooks.json`: hook tu dong hoa
-- `mcp.json`: cau hinh MCP servers
+- đọc và hiểu workflow cũ
+- tái sử dụng command và skill nội bộ
+- chia sẻ cùng một chuẩn làm việc giữa các thành viên
 
-## Muc tieu su dung
+## Nên đặt gì trong đây
 
-- giam phu thuoc vao nho nguoi dung
-- doc repo la hieu agent/skill/workflow dang duoc team dung
-- de onboard may moi va thanh vien moi
+- `settings.json`: cấu hình theo project
+- `commands/`: custom slash command của team
+- `skills/`: custom skill của team
+- `hooks.json`: hook tự động hóa
+- `mcp.json`: cấu hình MCP server
 
-## Ghi chu
+## Quy ước đề xuất
 
-- Neu chua co file thuc te, co the bat dau bang cach doc `docs/ai-assistant-reference.md`.
-- Khi team co command/skill rieng, uu tien commit vao thu muc nay de portable hon.
+- những gì mang tính workflow của team thì nên commit vào repo
+- những gì là bí mật như API key, token, secret thì không commit
+- nếu chưa có file thật, nên để `*.example.*` làm mẫu trước
+
+## Tài liệu liên quan
+
+- `README.md`
+- `docs/ai-assistant-reference.md`
+- `.claude/commands/README.md`
+- `.claude/skills/README.md`
